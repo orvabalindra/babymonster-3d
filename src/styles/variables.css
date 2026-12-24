@@ -1,0 +1,22 @@
+@font-face { font-family: 'Sora'; font-weight: 400; font-display: swap; src: url('../assets/fonts/sora-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Sora'; font-weight: 600; font-display: swap; src: url('../assets/fonts/sora-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Sora'; font-weight: 800; font-display: swap; src: url('../assets/fonts/sora-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url('../assets/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 500; font-display: swap; src: url('../assets/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+
+:root {
+  --black: #050505;
+  --deep: #0a0a0d;
+  --silver: #c5c5c5;
+  --white: #f5f5f5;
+  --purple: #8b5cf6;
+  --crimson: #a71930;
+  --blue: #647bff;
+
+  --display: 'Sora', system-ui, sans-serif;
+  --body: 'Inter', system-ui, sans-serif;
+
+  --edge: clamp(1.25rem, 4vw, 3.5rem);
+  --line: rgba(197, 197, 197, 0.22);
+  color-scheme: dark;
+}

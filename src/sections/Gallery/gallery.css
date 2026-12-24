@@ -1,0 +1,76 @@
+/* Photographs are the focus here, so the page shading is lighter. */
+.app:has(.hall, .viewer) .scrim { opacity: 0.35; }
+
+/* Hall */
+.hall { display: flex; flex-direction: column; gap: 0.9rem; min-height: 100svh; padding: 5.5rem var(--edge) 4.25rem; }
+.hall__head { text-align: center; display: grid; gap: 0.2rem; }
+.hall__head h1 { font-size: clamp(1.4rem, 3vw, 2.4rem); letter-spacing: 0.18em; line-height: 1.2; }
+.hall .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.hall .chips button { min-height: 44px; padding: 0 0.95rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(10, 10, 13, 0.75); font: 600 0.66rem var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
+.hall .chips button span { opacity: 0.6; margin-left: 0.25rem; }
+.hall .chips button:hover { border-color: var(--silver); }
+.hall .chips button[aria-pressed='true'] { background: var(--white); color: var(--black); border-color: var(--white); }
+.wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem 1.5rem; width: min(74rem, 100%); margin: auto; }
+.wall li { min-width: 0; position: relative; }
+/* A staggered hang, not a flat grid. */
+.wall li:nth-child(4n + 2) { top: 1.1rem; }
+.wall li:nth-child(4n + 4) { top: 0.7rem; }
+.wall a { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; text-decoration: none; }
+.wall__frame { display: grid; place-items: center; width: 100%; height: clamp(7rem, calc((100svh - 25rem) / 2), 17rem); }
+.wall__title { font: 600 0.62rem var(--display); letter-spacing: 0.16em; text-transform: uppercase; text-align: center; color: var(--silver); padding: 0.15rem 0.3rem; border-bottom: 1px solid transparent; }
+.wall a:hover .wall__title, .wall a.is-active .wall__title { color: var(--white); border-color: var(--silver); }
+.halls { display: flex; justify-content: center; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem; font-size: 0.75rem; color: var(--silver); }
+.halls button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(10, 10, 13, 0.82); font: 600 0.64rem var(--display); letter-spacing: 0.12em; text-transform: uppercase; }
+.halls button:disabled { opacity: 0.35; cursor: default; }
+
+/* Viewer */
+.viewer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: 2rem; min-height: 100svh; padding: 5.5rem var(--edge) 4.25rem; }
+.viewer__stage { height: max(18rem, calc(100svh - 10rem)); display: grid; place-items: center; touch-action: pan-y; user-select: none; }
+.viewer__stage .picture { max-width: 100%; max-height: 100%; }
+.viewer__info { align-self: center; display: grid; justify-items: start; gap: 0.8rem; min-width: 0; }
+.viewer h1 { font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1.2; letter-spacing: 0.08em; }
+.viewer__controls { justify-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--silver); }
+.viewer__controls a, .viewer__close { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(10, 10, 13, 0.85); font: 600 0.66rem var(--display); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--white); }
+.viewer__controls a:hover, .viewer__close:hover { border-color: var(--silver); }
+.viewer__credit { font-size: 0.75rem; color: #a9a9b1; }
+
+/* Without 3D */
+.picture { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border: 1px solid var(--silver); }
+.picture--empty { display: grid; place-items: center; width: min(100%, 24rem); aspect-ratio: 4 / 3; max-height: 100%; padding: 0.5rem; background: radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--accent) 55%, transparent), var(--deep) 75%); font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; color: var(--silver); }
+.wall__frame .picture--empty { width: auto; height: 100%; max-width: 100%; }
+
+@media (max-width: 1023px) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .wall__frame { height: auto; aspect-ratio: 1; }
+  .wall li:nth-child(n) { top: 0; }
+  .wall li:nth-child(even) { top: 1rem; }
+  .hall { padding-bottom: 9.5rem; }
+}
+
+@media (max-width: 1023px) and (orientation: portrait), (max-width: 767px) {
+  .viewer { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 4rem; padding-bottom: 9.5rem; }
+  .viewer__stage { height: clamp(13rem, calc(100svh - 26rem), 48rem); }
+  .viewer__info { width: min(34rem, 100%); margin: 0 auto; }
+}
+
+@media (max-width: 767px) {
+  .hall { padding-top: 4rem; gap: 0.6rem; }
+  .hall__head .label { display: none; }
+  .hall__head h1 { font-size: 1.25rem; }
+  .hall .chips button { padding: 0 0.7rem; letter-spacing: 0.08em; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .hall { padding-top: 4.75rem; }
+  .hall__head { display: none; }
+  .wall__frame { height: 9rem; aspect-ratio: auto; }
+  .viewer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 1rem; padding-top: 4.75rem; padding-bottom: 3.5rem; }
+  .viewer__stage { height: calc(100svh - 8.5rem); }
+  .viewer__info { gap: 0.4rem; }
+  .viewer .label { display: none; }
+}
+
+/* Without WebGL, images and placeholders must stay inside their frames. */
+.wall__frame { grid-template: minmax(0, 1fr) / minmax(0, 1fr); justify-items: center; }
+.wall__frame .picture { min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; }
+.wall__frame .picture--empty { width: 100%; height: 100%; aspect-ratio: auto; }
